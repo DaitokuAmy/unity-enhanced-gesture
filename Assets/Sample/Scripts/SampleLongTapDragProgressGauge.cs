@@ -78,7 +78,11 @@ public sealed class SampleLongTapDragProgressGauge : MonoBehaviour {
             return Array.Empty<DragGestureHandler3D>();
         }
 
+#if UNITY_6000_4_OR_NEWER
+        return FindObjectsByType<DragGestureHandler3D>(FindObjectsInactive.Exclude);
+#else
         return FindObjectsByType<DragGestureHandler3D>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+#endif
     }
 
     private void ClearSubscriptions() {

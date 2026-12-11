@@ -180,7 +180,13 @@ namespace UnityEnhancedGesture {
         private void RefreshRegisteredHandlers() {
             _handlers.Clear();
 
-            foreach (var handler in FindObjectsByType<GestureHandlerBase>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) {
+#if UNITY_6000_4_OR_NEWER
+            var handlers = FindObjectsByType<GestureHandlerBase>(FindObjectsInactive.Exclude);
+#else
+            var handlers = FindObjectsByType<GestureHandlerBase>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+#endif
+
+            foreach (var handler in handlers) {
                 RegisterHandler(handler);
             }
         }
